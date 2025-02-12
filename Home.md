@@ -6,13 +6,13 @@
 
 ## Installation
 
-Check the [Installation](Installation.md) page.
+Check the [Installation](Installation) page.
 
 ## Documentation
 
-- [User Guide](Guide.md)
-- [API](API.md)
+- [User Guide](Guide)
+- [API](API)
 
 ## Roadmap
 
-- [Roadmap](Roadmap.md)
+- [Roadmap](Roadmap)
