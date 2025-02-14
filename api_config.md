@@ -1,42 +1,40 @@
-## 导出变量
+## Exported variables
 
 ### `WRFRUNConfig`
 
-`WRFRUNConfig`变量在整个`wrfrun`运行周期内保存从`wrfrun`配置文件中读取的用户配置。通过该导出变量，`wrfrun`的其他模块能够读取到用户配置。
+`WRFRUNConfig` is a global variable that holds configurations read from the `wrfrun` [config file](config_file).
 
-关于`wrfrun`用户配置的详细说明，请查看[配置文件说明](config_file)。
-
-#### 方法
+#### Methods
 
 ##### `load_config`
 
-读取`wrfrun`的用户配置。
+Read `wrfrun` config file.
 
 ```python
 def load_config(self, config_path: str | None = None)
 ```
 
-- `config_path`：YAML格式配置文件的路径。如果该路径不存在，则会复制一份模板配置文件到指定路径下。如果值为`None`，则会复制模板配置文件到当前路径下的`./config.yaml`中。
+- `config_path`：Path to the `wrfrun` config file. If the file doesn't exist, copies config file template to the specified path and exits. If the value is `None`, copies the configuration file template to the file `./config.yaml`.
 
 ##### `save_config`
 
-将用户配置保存到文件中。
+Save `wrfrun` config to a file.
 
 ```python
 def save_config(self, save_path: str)
 ```
 
-- `save_path`：保存的YAML文件的路径。
+- `save_path`：File path.
 
 ##### `get_wrf_config`
 
-获取用户配置中有关WRF模式的配置。
+Getting the `wrf` part of the `wrfrun` config.
 
 ```python
 def get_wrf_config(self) -> dict
 ```
 
-- `return`：包含WRF模式相关配置的字典。
+- `return`：A Python dict contains configurations of `wrf` section.
 
 ##### `get_log_path`
 

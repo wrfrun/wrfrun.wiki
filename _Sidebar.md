@@ -2,9 +2,9 @@
 - [Installation](Installation)
 - Documentation
   - [User Guide](Guide)
-    - [wrfrun config file](config-file)
-  - [API](API)
-    - [core](api_core)
+    - [config file](config_file)
+  - API
+    - core
       - [config](api_config)
       - [constant](api_constant)
       - [namelist](api_namelist)
