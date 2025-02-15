@@ -28,7 +28,7 @@ def save_config(self, save_path: str)
 
 ##### `get_wrf_config`
 
-Getting the `wrf` part of the `wrfrun` config.
+Get the `wrf` part of the `wrfrun` config.
 
 ```python
 def get_wrf_config(self) -> dict
@@ -38,63 +38,63 @@ def get_wrf_config(self) -> dict
 
 ##### `get_log_path`
 
-获取日志文件保存的目录位置。
+Get the dir path to save log.
 
 ```python
 def get_log_path(self) -> str
 ```
 
-- `return`：日志文件保存的目录位置。
+- `return`：Absolute of the directory to save log files.
 
 ##### `get_socket_server_config`
 
-获取socket服务器的启动设置。
+Get IP and port setting of the socket server.
 
 ```python
 def get_socket_server_config(self) -> tuple[str, int]
 ```
 
-- `return`：Python元组，包含socket服务器的IP和端口。
+- `return`：A tuple contains server's IP address and port number, `(IP, port)`.
 
 ##### `get_pbs_config`
 
-获取PBS作业系统的相关设置。
+Get PBS configurations.
 
 ```python
 def get_pbs_config(self) -> dict
 ```
 
-- `return`：包含PBS相关配置的字典。
+- `return`：A Python dict contains configurations for PBS.
 
 ##### `get_output_path`
 
-获取输出文件的保存路径。在整个`wrfrun`以及WRF模式的运行过程中，所有的输出文件(包括中间文件以及最后的模拟结果)都会被保存到该目录下。
+Get the output directory path. All of outputs and logs from WRF will be saved to this directory.
 
 ```python
 def get_output_path(self) -> str
 ```
 
-- `return`：保存所有输出文件的目录的路径。
+- `return`：Absolute output directory path.
 
-## 导出函数
+## Exported methods
 
 ### `load_config`
 
-读取`wrfrun`的用户配置，保存在`WRFRUNConfig`中。
+Read `wrfrun` config file. This method will call the corresponding methods `load_config` of [WRFRUNConfig](#WRFRUNConfig).
 
 ```python
 def load_config(config_path: str | None = None)
 ```
 
-- `config_path`：YAML格式配置文件的路径。如果该路径不存在，则会复制一份模板配置文件到指定路径下。如果值为`None`，则会复制模板配置文件到当前路径下的`./config.yaml`中。
+- `config_path`：Path to the `wrfrun` config file. If the file doesn't exist, copies config file template to the specified path and exits. If the value is `None`, copies the configuration file template to the file `./config.yaml`.
 
 ### `save_config`
 
-将`wrfrun`的用户配置保存到文件中。
+Save `wrfrun` config to a file. This method will call the corresponding methods `load_config` of [WRFRUNConfig](#WRFRUNConfig).
 
 ```python
 def save_config(save_path: str)
 ```
 
-- `save_path`：保存的YAML文件的路径。
+- `save_path`：File path.
 
